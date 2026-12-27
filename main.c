@@ -65,8 +65,11 @@ int main(int argc,char** argv){
     BTN* btn_c = CREATE_BTN(322,145,70,20,"print");
     btn_c->ON_CLICK = C;
 
+    CANVAS* canvas = CREATE_CANVAS(5,150,100,100);
+
     bool running = true;
     SDL_Event e;
+    uint32_t last = SDL_GetTicks();
     while(running){
         while(SDL_PollEvent(&e)){
             switch(e.type){
@@ -87,7 +90,12 @@ int main(int argc,char** argv){
 
         clear_surface(surface,0xFFFFFFFF);
         WIDGET_MANAGER_DRAW_WIDGETS(manager);
+
+        uint32_t curr = SDL_GetTicks();
+        float dt = (curr-last)/1000.0f;
+        
         SDL_UpdateWindowSurface(window);
+        last = curr;
     }
 
     DESTROY_FONT_DATA(DEFAULT_FONT);
