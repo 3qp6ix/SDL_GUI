@@ -8,3 +8,4 @@ A small GUI library written in C with SDL2. Work in progress
 - Windows
 - Labels
 - Buttons
+- Canvas
